@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueueCare - Appointment & Queue Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h2>🏥 QueueCare</h2>
+                <p>Smart Appointment & Queue Management</p>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active" onclick="showPage('home')">Home</a></li>
+                <li><a href="#booking" class="nav-link" onclick="showPage('booking')">Book Appointment</a></li>
+                <li><a href="#admin" class="nav-link" onclick="showPage('admin')">Admin Dashboard</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to QueueCare</h1>
+                <p>Your Smart Online Appointment & Queue Management System</p>
+                <button class="btn-primary" onclick="showPage('booking')">Book Now</button>
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats">
+            <div class="container">
+                <h2>System Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalBookings">0</h3>
+                        <p>Total Bookings</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="totalServed">0</h3>
+                        <p>Served Today</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="avgWaitTime">0 min</h3>
+                        <p>Avg Wait Time</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="currentQueue">0</h3>
+                        <p>In Queue</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="container">
+                <h2>Features</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">📅</span>
+                        <h3>Easy Booking</h3>
+                        <p>Book appointments in seconds with our simple form</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⏱️</span>
+                        <h3>Real-Time Queue</h3>
+                        <p>Track your position in queue and estimated wait time</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">⭐</span>
+                        <h3>Priority System</h3>
+                        <p>VIP and priority appointments served faster</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">📊</span>
+                        <h3>Analytics</h3>
+                        <p>Admin dashboard with complete queue analytics</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Booking Page -->
+    <div id="booking" class="page">
+        <section class="booking-section">
+            <div class="container">
+                <h2>Book Your Appointment</h2>
+                
+                <div class="booking-container">
+                    <form id="bookingForm" class="booking-form">
+                        <div class="form-group">
+                            <label for="userName">Full Name:</label>
+                            <input type="text" id="userName" placeholder="Enter your name" required>
+                            <span class="error-msg" id="nameError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userEmail">Email:</label>
+                            <input type="email" id="userEmail" placeholder="Enter your email" required>
+                            <span class="error-msg" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userPhone">Phone Number:</label>
+                            <input type="tel" id="userPhone" placeholder="Enter 10-digit phone number" required>
+                            <span class="error-msg" id="phoneError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentType">Appointment Type:</label>
+                            <select id="appointmentType" required>
+                                <option value="">-- Select Type --</option>
+                                <option value="General Consultation">General Consultation</option>
+                                <option value="Specialist Visit">Specialist Visit</option>
+                                <option value="Follow-up">Follow-up</option>
+                                <option value="Emergency">Emergency</option>
+                            </select>
+                            <span class="error-msg" id="typeError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date & Time:</label>
+                            <input type="datetime-local" id="appointmentDate" required>
+                            <span class="error-msg" id="dateError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="priorityLevel">Priority Level:</label>
+                            <select id="priorityLevel" required>
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High (VIP)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn-primary btn-large">Book Appointment</button>
+                    </form>
+
+                    <div id="confirmationMessage" class="confirmation-message hidden">
+                        <div class="success-icon">✅</div>
+                        <h3>Appointment Confirmed!</h3>
+                        <div class="confirmation-details">
+                            <p><strong>Appointment ID:</strong> <span id="confirmAppId"></span></p>
+                            <p><strong>Name:</strong> <span id="confirmName"></span></p>
+                            <p><strong>Type:</strong> <span id="confirmType"></span></p>
+                            <p><strong>Queue Position:</strong> <span id="confirmQueuePos"></span></p>
+                            <p><strong>Estimated Wait Time:</strong> <span id="confirmWaitTime"></span> minutes</p>
+                            <p><strong>Priority:</strong> <span id="confirmPriority"></span></p>
+                        </div>
+                        <button class="btn-primary" onclick="bookAnother()">Book Another</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin" class="page">
+        <section class="admin-section">
+            <div class="container">
+                <h2>Admin Dashboard</h2>
+
+                <!-- KPI Cards -->
+                <div class="kpi-section">
+                    <div class="kpi-card">
+                        <h4>Total in Queue</h4>
+                        <p class="kpi-value" id="dashTotalQueue">0</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h4>Avg Wait Time</h4>
+                        <p class="kpi-value" id="dashAvgWait">0 min</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h4>Served Today</h4>
+                        <p class="kpi-value" id="dashServed">0</p>
+                    </div>
+                    <div class="kpi-card">
+                        <h4>Service Level</h4>
+                        <p class="kpi-value" id="dashServiceLevel">100%</p>
+                    </div>
+                </div>
+
+                <!-- Admin Controls -->
+                <div class="admin-controls">
+                    <div class="controls-buttons">
+                        <button class="btn-primary" onclick="serveNext()">📞 Serve Next</button>
+                        <button class="btn-secondary" onclick="undoAction()" id="undoBtn">↶ Undo</button>
+                        <button class="btn-secondary" onclick="redoAction()" id="redoBtn">↷ Redo</button>
+                        <button class="btn-secondary" onclick="resetAll()">🔄 Reset All</button>
+                    </div>
+
+                    <div class="search-box">
+                        <input type="text" id="searchBox" placeholder="Search by name or ID..." onkeyup="searchQueue()">
+                        <select id="filterPriority" onchange="filterQueue()">
+                            <option value="">All Priorities</option>
+                            <option value="High">High Priority</option>
+                            <option value="Medium">Medium Priority</option>
+                            <option value="Low">Low Priority</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Queue Display -->
+                <div class="queue-display">
+                    <h3>Live Queue (FIFO Order)</h3>
+                    <div id="queueList" class="queue-list">
+                        <p class="empty-message">Queue is empty</p>
+                    </div>
+                </div>
+
+                <!-- Priority Queue Display -->
+                <div class="priority-queue-display">
+                    <h3>Priority Queue (Sorted by Priority)</h3>
+                    <div id="priorityQueueList" class="queue-list">
+                        <p class="empty-message">No priority appointments</p>
+                    </div>
+                </div>
+
+                <!-- Served Appointments -->
+                <div class="served-display">
+                    <h3>Served Today</h3>
+                    <div id="servedList" class="queue-list">
+                        <p class="empty-message">No appointments served yet</p>
+                    </div>
+                </div>
+
+                <!-- Action History -->
+                <div class="history-display">
+                    <h3>Action History (for Undo/Redo)</h3>
+                    <div id="historyList" class="history-list">
+                        <p class="empty-message">No actions yet</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 QueueCare - Capstone Project | HTML, CSS, JavaScript Simulation</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
